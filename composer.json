@@ -1,0 +1,1 @@
+{"name":"hafzalbz/pdf-password-remover","description":"Unlock a PDF with a supplied password","require":{"php":">=8.1"},"autoload":{"files":["src/decrypt.php"]}}

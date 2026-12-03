@@ -12,8 +12,12 @@ function decryptPdf(string $file, string $password): string
     if ($path === false) {
         throw new \RuntimeException('PDF file does not exist');
     }
+    if (PHP_OS_FAMILY !== 'Linux' || php_uname('m') !== 'aarch64') {
+        throw new \RuntimeException('Bundled qpdf requires Linux ARM64');
+    }
+    $engine = __DIR__ . '/../engine/qpdf';
     $process = proc_open(
-        ['qpdf', '--warning-exit-0', '--password-file=-', '--decrypt', $path, '-'],
+        [$engine, '--warning-exit-0', '--password-file=-', '--decrypt', $path, '-'],
         [['pipe', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']],
         $pipes
     );

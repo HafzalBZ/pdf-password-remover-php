@@ -1,0 +1,32 @@
+name: Native bundled QPDF tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: 'none'
+          coverage: 'none'
+      - shell: pwsh
+        run: ./test-windows.ps1
+  macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: 'none'
+          coverage: 'none'
+      - shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          sh test.sh
